@@ -106,7 +106,7 @@ MonoBehaviour:
   player: {fileID: 0}
   rb: {fileID: 0}
   followDistance: 2
-  followSpeed: 25
+  followSpeed: 40
   chasing: 0
 --- !u!50 &6661918891770467695
 Rigidbody2D:
@@ -121,7 +121,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 1.25
+  m_LinearDamping: 1.5
   m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
