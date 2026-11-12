@@ -4,28 +4,19 @@ public class TunnelerExplosionDamage : MonoBehaviour
 {
     public GameObject player;
     public bool hitPlayer;
-    public Renderer tunnelerRenderer;
-    public float fadeSpeed;
+    private Animator anim;
     void Start()
     {
         player = GameObject.Find("Player");
         hitPlayer = false;
-        tunnelerRenderer = GetComponent<Renderer>();
-        StartCoroutine(FadeAway());
+        anim = GetComponent<Animator>();
+        StartCoroutine(ExplosionAnimation());
     }
-    IEnumerator FadeAway()
+    IEnumerator ExplosionAnimation()
     {
-        while (true)
-        {
-            Color temp = tunnelerRenderer.material.color;
-            temp.a -= fadeSpeed * Time.deltaTime;
-            tunnelerRenderer.material.color = temp;
-            if (temp.a <= 0f)
-            {
-                Destroy(gameObject);
-            }
-            yield return null;
-        }
+        anim.SetTrigger("Explosion");
+        yield return new WaitForSeconds(0.21f);
+        Destroy(gameObject);
     }
     void OnTriggerEnter2D(Collider2D col)
     {
