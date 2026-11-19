@@ -175,7 +175,7 @@ MonoBehaviour:
   baseHealth: 3
   health: 3
   baseValue: 4
-  value: 4
+  value: 3
   CoinPrefab: {fileID: 5636613082829725367, guid: 681ae5a267156094ab9d2c8ab0d41dbb, type: 3}
 --- !u!114 &4035946671235081617
 MonoBehaviour:
