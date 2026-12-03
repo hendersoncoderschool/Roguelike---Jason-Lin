@@ -1332,10 +1332,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TowerEnemy
       objectReference: {fileID: 0}
-    - target: {fileID: 5304805041998525963, guid: e2e3f3572bc0dbc4aac698fdbb52d6a6, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

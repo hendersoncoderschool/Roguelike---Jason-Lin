@@ -13,9 +13,14 @@ public class TowerShoot : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(fireRate);
-            GameObject firstNewBullet = Instantiate(towerBullet, transform.position, transform.rotation);
-            Quaternion secondBulletRotation = transform.rotation * Quaternion.Euler(180f, 0, 0);
-            GameObject secondNewBullet = Instantiate(towerBullet, transform.position, secondBulletRotation);
+            Quaternion firstBulletRotation = transform.rotation * Quaternion.Euler(0, 0, 90f);
+            Vector2 firstSpawnPos = transform.position + (-transform.right * 0.5f);
+            GameObject firstNewBullet = Instantiate(towerBullet, firstSpawnPos, firstBulletRotation);
+            //firstNewBullet.transform.Translate(firstNewBullet.transform.up);
+            Quaternion secondBulletRotation = transform.rotation * Quaternion.Euler(0, 0, 270f);
+            Vector2 secondSpawnPos = transform.position + (transform.right * 0.5f);
+            GameObject secondNewBullet = Instantiate(towerBullet, secondSpawnPos, secondBulletRotation);
+            //secondNewBullet.transform.Translate(secondNewBullet.transform.up);
         }
     }
 }

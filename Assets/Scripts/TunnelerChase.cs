@@ -9,6 +9,7 @@ public class TunnelerChase : MonoBehaviour
     Transform player;
     GameObject tunnelerBody;
     public SpriteRenderer tunnelerBodySpriteRenderer;
+    public Color color;
     public CircleCollider2D tunnelerBodyCollider;
     public GameObject explosionPrefab;
     void Start()
@@ -18,6 +19,7 @@ public class TunnelerChase : MonoBehaviour
         tunnelerBody = transform.GetChild(0).gameObject;
         tunnelerBodyAnimator = tunnelerBody.GetComponent<Animator>();
         tunnelerBodySpriteRenderer = tunnelerBody.GetComponent<SpriteRenderer>();
+        color = tunnelerBodySpriteRenderer.material.color;
         tunnelerBodyCollider = tunnelerBody.GetComponent<CircleCollider2D>();
         StartCoroutine(Movement());
     }
@@ -25,7 +27,8 @@ public class TunnelerChase : MonoBehaviour
     {
         while(true)
         {
-            tunnelerBodySpriteRenderer.enabled = false;
+            color.a = 0.5f;
+            tunnelerBodySpriteRenderer.material.color = color;
             tunnelerBodyCollider.enabled = false;
             for (int i=0; i<4; i++)
             {
@@ -40,7 +43,8 @@ public class TunnelerChase : MonoBehaviour
                 yield return new WaitForSeconds(0.6f);
             }
             yield return new WaitForSeconds(0.70f);
-            tunnelerBodySpriteRenderer.enabled = true;
+            color.a = 1f;
+            tunnelerBodySpriteRenderer.material.color = color;
             tunnelerBodyCollider.enabled = true;
             tunnelerBodyAnimator.SetBool("FlashingRed", false);
             yield return new WaitForSeconds(0.3f);
