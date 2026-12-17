@@ -9,6 +9,7 @@ public class AmbusherMovement : MonoBehaviour
     public GameObject player;
     public Rigidbody2D rb;
     public SpriteRenderer sprite;
+    public RandomEnemyRotation rotationScript;
     public Vector2 wanderPoint;
     void Start()
     {
@@ -16,10 +17,11 @@ public class AmbusherMovement : MonoBehaviour
         player = GameObject.Find("Player");
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        rotationScript = GetComponent<RandomEnemyRotation>();
         //Choose first wanderPoint
         wanderPoint = new Vector2(Random.Range(-7.5f, 7.5f), Random.Range(-3.5f, 2.5f));
         //Set original transparency
-        SetTransparency(0.02f);
+        SetTransparency(0.05f);
     }
     void Update()
     {
@@ -27,22 +29,26 @@ public class AmbusherMovement : MonoBehaviour
         playerDistance= Vector2.Distance((Vector2)gameObject.transform.position, player.transform.position);
         if (playerDistance>2f)
         {
+            //Slow rotation
+            rotationScript.rotationSpeed = 30;
             Wander();
             if(playerDistance>3f)
             {
                 //Lowest transparency
-                SetTransparency(0.02f);
+                SetTransparency(0.05f);
             }
             else
             {
                 //Gradually increase transparency
                 gradualTransparency = -1*(playerDistance-3);
-                gradualTransparency = Mathf.Max(0.02f, gradualTransparency);
+                gradualTransparency = Mathf.Max(0.05f, gradualTransparency);
                 SetTransparency(gradualTransparency);
             }
         }
         else
         {
+            //Fast rotation
+            rotationScript.rotationSpeed = 150;
             Chase();
             //Full transparency
             SetTransparency(1f);
